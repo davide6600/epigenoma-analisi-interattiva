@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'epigenoma non è solo un software: la vera ingegneria dietro la riprogrammazione cellulare</title>
+  <meta name="description" content="Dalla metafora del codice riscrivibile ai primi dati clinici sull'uomo del 2026: biofisica della cromatina, editing epigenomico hit-and-run e riprogrammazione cellulare parziale." />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="L'epigenoma non è solo un software: la vera ingegneria dietro la riprogrammazione cellulare" />
+  <meta property="og:description" content="Analisi interattiva su biofisica della cromatina, editing epigenomico hit-and-run (PCSK9, TUNE-401, EPI-321), riprogrammazione parziale (ER-100) e 52 fonti peer-reviewed aggiornate al 2026." />
+  <meta property="og:url" content="https://davide6600.github.io/epigenoma-analisi-interattiva/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="L'epigenoma non è solo un software: la vera ingegneria dietro la riprogrammazione cellulare" />
+  <meta name="twitter:description" content="Analisi interattiva su biofisica della cromatina, editing epigenomico hit-and-run e i primi dati clinici sull'uomo del 2026." />
+  <!-- Chosen Palette: Warm Alabaster Editorial & Scientific Teal-Terracotta -->
+  <!-- Application Structure Plan: Architettura editoriale-analitica a cinque moduli tematici con barra di navigazione progressiva fissa. Invece di limitarsi a una lettura lineare passiva, l'applicazione organizza il report in cinque snodi decisionali: (1) Decostruzione della metafora informatica attraverso un comparatore diretto tra architettura di von Neumann e cromatina eucariotica + esploratore dei 4 strati fisici; (2) Editing epigenomico locus-specifico (hit-and-run) con benchmark quantitativo interattivo dei dati in vivo su PCSK9 (2024-2025) e schede di ingegneria proteica (CHARM, CasMINI, SCN9A); (3) Osservatorio clinico e industriale 2026 con tabella filtrabile delle pipeline biotech (TUNE-401, EPI-321, CRMA-1001, Sangamo/Lilly, Omega) e grafico delle cinetiche antivirali EASL 2026; (4) Riprogrammazione cellulare parziale con analisi del paradosso capitale-clinica (Altos, NewLimit, Retro, Life Biosciences ER-100) e pannello di verifica critica sulle tre smentite metodologiche (orologi stocastici, topi ICE, tossicità chimica); (5) Roadmap dei quattro colli di bottiglia ingegneristici, quadro regolatorio 2024-2026 e bibliografia scientifica ricercabile da 52 fonti. Questa struttura permette al lettore di padroneggiare sia la profondità biofisica sia i dati traslazionali più recenti senza sovraccarico cognitivo. -->
+  <!-- Visualization & Content Choices: 1) Comparatore Von Neumann vs Cromatina & Esploratore 4 Strati -> Goal: Organizzare/Informare -> Schede interattive HTML/CSS/Tailwind -> Click per ispezionare writers/readers/erasers e meccanismi -> Chiarezza strutturale senza SVG; 2) Cinetica di Silenziamento e Memoria Mitotica (Bintu 2016 / Cappelluti 2024) -> Goal: Cambiamento -> Line Chart dinamico (Chart.js Canvas) -> Selettore di effettore (KRAB transitorio vs DNMT3B vs Tripletta Hit-and-Run + Epatectomia Parziale) -> Visualizza la persistenza mitotica mediata da DNMT1; 3) Benchmark PCSK9 In Vivo (2024-2025) -> Goal: Confrontare -> Grouped Bar Chart (Chart.js Canvas) -> Toggle metriche (% PCSK9, % LDL-C, Durata in giorni) -> Confronta ZFP-ETR, EvoETR-8, PCSK9-EE, EpiReg-T e TEMPO; 4) Dati Clinici TUNE-401 (EASL 2026) -> Goal: Informare/Confrontare -> Bar Chart multi-vista (Chart.js Canvas) -> Switch tra Clearance Biomarcatori cccDNA e Abbattimento HBsAg Multi-Dose (MD3) -> Evidenzia il silenziamento preferenziale cccDNA vs intDNA; 5) Paradosso Capitale vs Avanzamento Clinico Riprogrammazione Parziale -> Goal: Confrontare/Relazioni -> Horizontal Bar Chart + Matrice di Stato (Chart.js Canvas + HTML/JS) -> Click su azienda per audit clinico -> Mostra l'inversione tra capitali raccolti e trial sull'uomo (ER-100). -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            subtle: '#F3EFEA',
+            ink: '#1C1917',
+            muted: '#57534E',
+            borderwarm: '#E7E5E4',
+            tealsci: '#0F766E',
+            teallight: '#CCFBF1',
+            terracotta: '#B45309',
+            terralight: '#FEF3C7',
+            slatex: '#334155'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+
+    .editorial-dropcap::first-letter {
+      float: left;
+      font-family: 'Newsreader', serif;
+      font-size: 3.5rem;
+      line-height: 0.85;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: #0F766E;
+      font-weight: 700;
+    }
+
+    .nav-pill-active {
+      background-color: #1C1917;
+      color: #FAF8F5;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-tealsci/20 selection:text-ink">
+
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-borderwarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14">
+        <div class="flex items-center space-x-2.5">
+          <span
+            class="inline-flex items-center justify-center w-7 h-7 rounded bg-tealsci text-white font-mono text-xs font-semibold">5mC</span>
+          <span class="font-serif font-semibold text-sm sm:text-base tracking-tight text-ink">Biofisica della Cromatina
+            <span class="text-muted font-normal hidden sm:inline">| Analisi Tecnica 2026</span></span>
+        </div>
+        <nav aria-label="Navigazione sezioni"
+          class="flex items-center space-x-1 overflow-x-auto py-1 text-xs font-medium">
+          <a href="#tesi" data-nav="tesi"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">0. Tesi</a>
+          <a href="#cromatina" data-nav="cromatina"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">1.
+            Biofisica</a>
+          <a href="#editing" data-nav="editing"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">2. Editing
+            Locus</a>
+          <a href="#clinica2026" data-nav="clinica2026"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">3. Clinica
+            2026</a>
+          <a href="#riprogrammazione" data-nav="riprogrammazione"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">4.
+            Riprogrammazione</a>
+          <a href="#colli-bottiglia" data-nav="colli-bottiglia"
+            class="nav-link px-2.5 py-1.5 rounded-md text-muted hover:text-ink transition whitespace-nowrap">5.
+            Bottlenecks & Fonti</a>
+        </nav>
+      </div>
+    </div>
+    <div class="w-full bg-borderwarm h-0.5">
+      <div id="readingProgress" class="bg-tealsci h-0.5 transition-all duration-150" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
+
+    <section id="tesi" class="space-y-8">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider">
+          <span class="px-2.5 py-1 rounded bg-tealsci/10 text-tealsci font-semibold">Saggio Analitico &amp; Rassegna
+            Traslazionale</span>
+          <span class="px-2.5 py-1 rounded bg-subtle text-muted">Aggiornamento Clinico Q4 2026</span>
+          <span class="px-2.5 py-1 rounded bg-subtle text-muted">52 Fonti Peer-Reviewed &amp; Trial</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+          L’epigenoma non è solo un software: la vera ingegneria dietro la riprogrammazione cellulare
+        </h1>
+        <p class="font-serif text-lg sm:text-2xl text-muted leading-relaxed">
+          Dalla metafora del codice riscrivibile ai primi dati clinici sull’uomo del 2026: come l’editing epigenomico e
+          la riprogrammazione parziale stanno trasformando la medicina molecolare, e dove la biofisica impone i suoi
+          limiti.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-surface border border-borderwarm rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-mono text-tealsci uppercase">Memoria Mitotica</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">&gt;450</div>
+          <p class="text-xs text-muted mt-1">Divisioni cellulari silenziate da un singolo impulso <span
+              class="font-mono text-ink">CRISPRoff</span> (Nuñez et al., 2021).</p>
+        </div>
+        <div class="bg-surface border border-borderwarm rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-mono text-tealsci uppercase">PCSK9 nei Primati</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">~90%</div>
+          <p class="text-xs text-muted mt-1">Abbattimento duraturo (fino a 343 gg) senza tagli al DNA (<span
+              class="font-mono text-ink">PCSK9-EE / EpiReg-T</span>).</p>
+        </div>
+        <div class="bg-surface border border-borderwarm rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-mono text-tealsci uppercase">Clinica HBV 2026</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">&gt;17 mesi</div>
+          <p class="text-xs text-muted mt-1">Durabilità antivirale nell’uomo dopo dose singola di <span
+              class="font-mono text-ink">TUNE-401</span> (EASL 2026).</p>
+        </div>
+        <div class="bg-surface border border-borderwarm rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-mono text-terracotta uppercase">Debutto OSK Umano</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">56 giorni</div>
+          <p class="text-xs text-muted mt-1">Finestra di sicurezza iniziale per <span
+              class="font-mono text-ink">ER-100</span> nel glaucoma (AAO Ott 2026).</p>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-ink/90">
+          <p class="editorial-dropcap">
+            Dire che il genoma è l’hardware della cellula e l’epigenoma il suo software riprogrammabile è diventata la
+            metafora più seducente — e più redditizia — della biotecnologia contemporanea. Nel corso del 2026 questa
+            immagine ha smesso di appartenere ai <em>pitch deck</em> della Silicon Valley per confrontarsi con i reparti
+            ospedalieri: per la prima volta, dati clinici ad interim di Fase 1b/2a hanno mostrato un silenziamento
+            trascrizionale profondo e durevole del DNA virale dell’epatite B cronica nell’uomo dopo una singola
+            infusione di editor epigenetici in mRNA-LNP; pazienti con distrofia muscolare facio-scapolo-omerale (FSHD)
+            hanno riportato un aumento preliminare di volume muscolare magro dopo la somministrazione di una terapia
+            progettata per ri-metilare il locus patogeno <span class="font-mono text-sm">DUX4</span>; e la FDA ha
+            autorizzato il primo studio clinico sull’uomo di riprogrammazione epigenetica parziale con fattori di
+            Yamanaka in neuropatie ottiche (<span class="font-mono text-sm">ER-100</span>), i cui primi dati di
+            sicurezza a 56 giorni sono stati comunicati nell’ottobre 2026.
+          </p>
+          <p>
+            Eppure, se l’obiettivo è costruire un’analisi scientificamente rigorosa, occorre partire da un paradosso:
+            <strong>l’epigenoma non è solo un software digitale</strong>. In un’architettura di von Neumann il codice
+            risiede in una memoria disaccoppiata dal silicio, opera su stati binari deterministici e può essere
+            ripristinato in blocco da una copia di <em>backup</em>. Nella cromatina eucariotica non esiste alcuna
+            separazione fisica fra supporto ed esecuzione. L’espressione genica emerge da un sistema biofisico
+            accoppiato, analogico, stocastico e termodinamicamente dissipativo. Distinguere ciò che oggi è già
+            ingegnerizzabile con precisione chirurgica — l’installazione <em>hit-and-run</em> di memoria epigenetica su
+            singoli loci patologici senza tagliare la doppia elica — da ciò che resta una frontiera contestata — il
+            "reset globale" dell’età biologica — è l’unico modo per leggere con lucidità la rivoluzione in corso.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-borderwarm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Comparatore Strutturale Interattivo
+              </h3>
+              <p class="text-xs text-muted">Seleziona un asse fisico per confrontare l’architettura informatica classica
+                con la fisica della cromatina.</p>
+            </div>
+            <div id="paradigmTabs" class="flex flex-wrap gap-1.5">
+              <button type="button" data-axis="0"
+                class="axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition">1. Supporto
+                &amp; Codice</button>
+              <button type="button" data-axis="1"
+                class="axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">2.
+                Indirizzamento</button>
+              <button type="button" data-axis="2"
+                class="axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">3.
+                Computazione &amp; Rumore</button>
+              <button type="button" data-axis="3"
+                class="axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">4.
+                Copia di Backup</button>
+            </div>
+          </div>
+          <div id="paradigmDisplay" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cromatina" class="space-y-8 pt-4 border-t border-borderwarm">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-tealsci font-semibold">Modulo 01 · Biofisica
+          Molecolare</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">Anatomia di un sistema accoppiato: perché la
+          cromatina non è codice binario</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Un epatocita umano, un neurone corticale e un fibroblasto dermico condividono sostanzialmente la medesima
+          sequenza di DNA, ma eseguono programmi trascrizionali radicalmente divergenti. Questa identità cellulare è
+          stabilizzata da <strong>quattro livelli molecolari fisicamente interdipendenti</strong>. Esplora ciascuno
+          strato qui sotto e osserva perché tre evidenze fondamentali della biologia molecolare smontano l’idea di un
+          "codice istruttivo" autonomo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="text-xs font-mono uppercase text-muted mb-1">Seleziona uno strato cromatinico:</div>
+          <button type="button" data-layer="0"
+            class="layer-btn w-full text-left p-4 rounded-xl border-2 border-tealsci bg-surface shadow-sm transition">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-tealsci">LIVELLO 01 · MEMORIA COVALENTE</span>
+              <span class="text-xs font-mono bg-teallight text-tealsci px-2 py-0.5 rounded">5mC / CpG</span>
+            </div>
+            <div class="font-serif text-lg font-bold text-ink mt-1">Metilazione del DNA &amp; Cascata TET</div>
+            <p class="text-xs text-muted mt-1">DNMT3A/3B/3L, mantenimento mitotico DNMT1 e ossidazione attiva
+              Fe(II)-dipendente.</p>
+          </button>
+
+          <button type="button" data-layer="1"
+            class="layer-btn w-full text-left p-4 rounded-xl border border-borderwarm bg-surface hover:border-tealsci/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-muted">LIVELLO 02 · MECCANICA NUCLEOSOMICA</span>
+              <span class="text-xs font-mono bg-subtle text-ink px-2 py-0.5 rounded">ATP / SHL2</span>
+            </div>
+            <div class="font-serif text-lg font-bold text-ink mt-1">Code Istoniche &amp; Rimodellatori ATP</div>
+            <p class="text-xs text-muted mt-1">H3K27ac, H3K9me3, H3K27me3 e traslocazione meccanica SWI/SNF, ISWI, CHD,
+              INO80.</p>
+          </button>
+
+          <button type="button" data-layer="2"
+            class="layer-btn w-full text-left p-4 rounded-xl border border-borderwarm bg-surface hover:border-tealsci/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-muted">LIVELLO 03 · ARCHITETTURA SPAZIALE</span>
+              <span class="text-xs font-mono bg-subtle text-ink px-2 py-0.5 rounded">TAD / 185 kb</span>
+            </div>
+            <div class="font-serif text-lg font-bold text-ink mt-1">Topologia 3D, Domini TAD e Anse CTCF</div>
+            <p class="text-xs text-muted mt-1">Isolamento dei domini alla megabase e ~10.000 loop ancorati da CTCF e
+              coesina.</p>
+          </button>
+
+          <button type="button" data-layer="3"
+            class="layer-btn w-full text-left p-4 rounded-xl border border-borderwarm bg-surface hover:border-tealsci/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-muted">LIVELLO 04 · IMPALCATURE RNA</span>
+              <span class="text-xs font-mono bg-subtle text-ink px-2 py-0.5 rounded">&gt;200 nt</span>
+            </div>
+            <div class="font-serif text-lg font-bold text-ink mt-1">RNA Lunghi Non Codificanti (lncRNA)</div>
+            <p class="text-xs text-muted mt-1">Guide modulari in <em>cis</em> e in <em>trans</em> e organizzazione di
+              condensati nucleari.</p>
+          </button>
+        </div>
+
+        <div id="layerDetailCard"
+          class="lg:col-span-7 bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono text-terracotta font-semibold">CREPA CONCETTUALE 01</div>
+          <h3 class="font-serif text-lg font-bold text-ink">Il Paradosso del Reclutamento</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Come dimostrato da <strong>Mark Ptashne (<em>PNAS</em>, 2013)</strong>, gli enzimi che modificano istoni e
+            metilano il DNA non possiedono specificità intrinseca di sequenza: agiscono come funzioni di fondo finché
+            non vengono reclutati da fattori di trascrizione o RNA specifici. Senza circuiti di retroazione positiva,
+            gran parte degli stati cromatinici decade rapidamente.
+          </p>
+        </div>
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono text-terracotta font-semibold">CREPA CONCETTUALE 02</div>
+          <h3 class="font-serif text-lg font-bold text-ink">Ingranaggi vs Cause Prime</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            <strong>Steven Henikoff e Ali Shilatifard (<em>Trends Genet</em>, 2011)</strong> hanno evidenziato come
+            molti gradienti di modifiche istoniche lungo i corpi genici siano <em>conseguenze</em> del passaggio della
+            RNA polimerasi e della dinamica nucleosomica (<em>cogs</em>), non istruzioni causali a monte
+            (<em>causes</em>) che ordinano la trascrizione.
+          </p>
+        </div>
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono text-terracotta font-semibold">CREPA CONCETTUALE 03</div>
+          <h3 class="font-serif text-lg font-bold text-ink">Bursting Stocastico a Singola Cellula</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            La trascrizione procede per impulsi probabilisti (<em>transcriptional bursting</em>; <strong>Raj &amp; van
+              Oudenaarden, <em>Cell</em>, 2008</strong>). A livello di singola cellula (<strong>Bintu et al.,
+              <em>Science</em>, 2016</strong>), repressori come KRAB, HDAC o DNMT3B non generano interruttori binari
+            deterministici, ma cinetiche stocastiche distinte di ritenzione della memoria.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase text-tealsci font-semibold">Simulazione Biofisica · Cinetica &amp;
+              Memoria Mitotica</span>
+            <h3 class="font-serif text-xl font-bold text-ink">Perché serve una tripletta <em>Hit-and-Run</em> per
+              agganciare DNMT1</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Confronta la frazione di cellule silenziate dopo un impulso transitorio (giorni 0–5) e una
+              <strong>epatectomia parziale simulata al giorno 60</strong> (proliferazione massiva, modello Cappelluti et
+              al., <em>Nature</em>, 2024 / Bintu et al., <em>Science</em>, 2016).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="toggleAllKinetics"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium bg-tealsci text-white hover:bg-tealsci/90 transition">Mostra
+              Tutte le Curve</button>
+            <button type="button" id="highlightHitRun"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-ink hover:bg-borderwarm transition">Focus
+              Tripletta ETR / CRISPRoff</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="kineticsChart"></canvas>
+        </div>
+        <p id="kineticsCaption" class="text-xs text-muted bg-subtle/70 rounded-lg p-3 leading-relaxed">
+          <strong>Lettura biofisica:</strong> Un singolo repressore <span class="font-mono">dCas9-KRAB</span> spegne
+          rapidamente il promotore durante l’esposizione, ma una volta degradato l’editor la cellula riattiva il gene
+          entro poche divisioni. L’associazione transitoria di <span class="font-mono">KRAB + DNMT3A + DNMT3L</span>
+          deposita invece eterocromatina H3K9me3 e metilazione CpG densa: da quel momento la metiltransferasi endogena
+          <span class="font-mono">DNMT1</span> copia fedelmente il segnale a ogni replicazione del DNA, resistendo
+          persino alla rigenerazione epatica dopo epatectomia parziale.
+        </p>
+      </div>
+    </section>
+
+    <section id="editing" class="space-y-8 pt-4 border-t border-borderwarm">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-tealsci font-semibold">Modulo 02 · Ingegneria
+          Locus-Specifica</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">Editing epigenomico <em>hit-and-run</em>:
+          scrivere memoria ereditabile senza tagliare il DNA</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Quando <span class="font-mono text-sm">CRISPR-Cas9</span> introduce una rottura a doppio filamento (DSB),
+          innesca la risposta al danno mediata da <strong>p53</strong> — selezionando cloni difettosi nell’asse
+          p53–p21–pRB (Haapaniemi et al., <em>Nat Med</em>, 2018) — e genera delezioni di kilobasi, riarrangiamenti
+          complessi (~20% degli alleli con delezioni &gt;250 nt nel locus <em>PigA</em>; Kosicki et al., <em>Nat
+            Biotechnol</em>, 2018) e perdita cromosomica nei linfociti T CAR-T (Tsuchida et al., <em>Cell</em>, 2023).
+          Perfino <em>base</em> e <em>prime editor</em> basati su niccasi riducono ma non azzerano DSB secondari,
+          attivazione immunitaria innata e mutazioni <em>gRNA-indipendenti</em> nelle cellule staminali ematopoietiche
+          umane (Fiumara et al., <em>Nat Biotechnol</em>, 2024). L’editing epigenomico elimina il taglio: fonde una
+          <span class="font-mono text-sm">dCas9</span>, una proteina <span class="font-mono text-sm">Zinc Finger
+            (ZFP)</span> o un <span class="font-mono text-sm">TALE</span> a domini cromatinici per riscrivere lo stato
+          trascrizionale lasciando intatti i legami fosfodiesterici.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase text-tealsci font-semibold">Benchmark Preclinico In Vivo
+              (2024–2025)</span>
+            <h3 class="font-serif text-xl font-bold text-ink">Silenziamento durevole di <em>PCSK9</em> con singola dose
+              transitoria di mRNA-LNP</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Confronto tra le cinque piattaforme leader pubblicate su <em>Nature</em> (2024), <em>Nature Medicine</em>
+              (2025), <em>Nature Biotechnology</em> (2025) e dati ASGCT. Seleziona la metrica da confrontare:
+            </p>
+          </div>
+          <div id="pcsk9Controls" class="flex flex-wrap gap-1.5">
+            <button type="button" data-metric="pcsk9"
+              class="pcsk9-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-tealsci text-white transition">Riduzione
+              PCSK9 (%)</button>
+            <button type="button" data-metric="ldl"
+              class="pcsk9-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Riduzione
+              LDL-C (%)</button>
+            <button type="button" data-metric="days"
+              class="pcsk9-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Durata
+              Osservata (Giorni)</button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="pcsk9Chart"></canvas>
+        </div>
+
+        <div id="pcsk9AuditNote" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+          <div class="bg-subtle/70 rounded-xl p-3.5 text-xs leading-relaxed">
+            <strong class="text-ink">Audit Off-Target Genome-Wide:</strong> Nello studio <em>Nature Medicine</em> 2025
+            (<span class="font-mono">PCSK9-EE</span> nei macachi <em>Macaca fascicularis</em>), il sequenziamento
+            dell’intero metiloma (WGMS su &gt;30 milioni di CpG) ha confermato che <strong>nessun altro gene entro 20
+              kb</strong> da una regione differenzialmente metilata (DMR) presentava al contempo Δmetilazione &gt;0,2 e
+            variazione di espressione &gt;2×. Analogamente, <span class="font-mono">EpiReg-T</span> (<em>Nat
+              Biotechnol</em>, 2025) non ha alterato la metilazione entro 10 kb né l’espressione dei 10 geni
+            fiancheggianti.
+          </div>
+          <div class="bg-subtle/70 rounded-xl p-3.5 text-xs leading-relaxed">
+            <strong class="text-ink">Reversibilità Farmacologica su Comando:</strong> A differenza del <em>base
+              editing</em> irreversibile del DNA, nei topi umanizzati trattati con <span
+              class="font-mono">PCSK9-EE</span> il silenziamento (durato ≥1 anno e resistente all’epatectomia parziale)
+            è stato <strong>completamente invertito <em>in vivo</em></strong> somministrando un attivatore epigenetico
+            mirato a demetilare il promotore <em>PCSK9</em> (equivalente funzionale di <span class="font-mono">CRISPRon
+              / dCas9-TET1</span>).
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Oltre il fegato: tre innovazioni di ingegneria
+          proteica</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface border border-borderwarm rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-tealsci">CHARM · Science 2024</span>
+                <span class="font-mono text-[11px] bg-teallight text-tealsci px-2 py-0.5 rounded">0 Dominii
+                  Catalitici</span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-ink">Reclutamento di DNMT3A Endogena &amp; Auto-Silenziamento
+              </h4>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Un editor completo come <span class="font-mono">CRISPRoff</span> occupa ~6,2 kb (oltre il limite di
+                ~4,7–5 kb di un vettore AAV) e la sovraespressione di DNMT3A lascia impronte <em>off-target</em> globali
+                (Galonska et al., <em>Nat Commun</em>, 2018). <strong>Neumann, Weissman, Vallabh, Minikel &amp;
+                  Deverman</strong> hanno fuso una coda istonica H3 e il dominio non catalitico DNMT3L a una ZFP
+                compatta: libera dall’autoinibizione la <strong>DNMT3A endogena</strong> solo sul promotore bersaglio,
+                ottenendo <strong>&gt;80% di abbattimento della proteina prionica (PrP) nell’intero cervello</strong>
+                murino e integrando un circuito cinetico di auto-silenziamento.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-muted border-t border-borderwarm pt-2">Target: Prnp (Malattie da
+              prioni) · Vettore: Singolo AAV</div>
+          </div>
+
+          <div class="bg-surface border border-borderwarm rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-tealsci">CasMINI · Mol Cell 2021</span>
+                <span class="font-mono text-[11px] bg-teallight text-tealsci px-2 py-0.5 rounded">529 Amminoacidi</span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-ink">Miniaturizzazione Archeale &amp; Evasione Immunitaria
+              </h4>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Charlesworth et al. (<em>Nat Med</em>, 2019) hanno rilevato immunità adattativa preesistente contro
+                SaCas9 nel <strong>78%</strong> dei donatori sani e contro SpCas9 nel <strong>58% (anticorpi) e 67%
+                  (linfociti T)</strong>. Il gruppo di <strong>Stanley Qi (Stanford)</strong> ha ingegnerizzato <span
+                  class="font-mono">CasMINI</span> da un sistema Cas12f di tipo V-F archeale: appena <strong>529
+                  aa</strong> contro i 1.368 aa di SpCas9, impacchettabile in un singolo AAV con cassetta sgRNA e privo
+                di immunità pregressa nell’uomo.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-muted border-t border-borderwarm pt-2">Base della piattaforma GEMS di
+              Epicrispr (EPI-321)</div>
+          </div>
+
+          <div class="bg-surface border border-borderwarm rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-tealsci">SCN9A · Sci Transl Med 2026</span>
+                <span class="font-mono text-[11px] bg-teallight text-tealsci px-2 py-0.5 rounded">Selettività &gt;21.000
+                  geni</span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-ink">Silenziamento di NaV1.7 nel Dolore Neuropatico</h4>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Il canale del sodio <strong>NaV1.7 (<span class="font-mono">SCN9A</span>)</strong> è validato
+                geneticamente nell’uomo, ma le piccole molecole falliscono per omologia con canali cardiaci e centrali
+                vitali. Dopo gli studi murini di Moreno &amp; Mali (<em>Sci Transl Med</em>, 2021; <span
+                  class="font-mono">Navega NT-Z001</span>), nel marzo 2026 <strong>Samie et al. (Sangamo)</strong> hanno
+                dimostrato nei macachi che una singola infusione intratecale di <span class="font-mono">ST-503</span>
+                (9×10¹³ vg) reprime <span class="font-mono">SCN9A</span> del <strong>50% nei gangli dorsali a 6
+                  mesi</strong>, con 0 alterazioni su &gt;21.000 geni e su NaV1.1–NaV1.9.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-muted border-t border-borderwarm pt-2">Target: Gangli della radice
+              dorsale (DRG) · Via intratecale</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinica2026" class="space-y-8 pt-4 border-t border-borderwarm">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-tealsci font-semibold">Modulo 03 · Traslazione
+          Clinica &amp; Dinamiche Industriali</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">La prova clinica del 2026: chi avanza in corsia e
+          chi è caduto in tribunale</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Il biennio 2025–2026 rappresenta lo spartiacque traslazionale dell’editing epigenomico. Da un lato emergono i
+          primi segnali clinici positivi sull’uomo in patologie dove il silenziamento senza tagli offre un vantaggio
+          insostituibile (epatite B cronica e distrofia FSHD1); dall’altro, una selezione finanziaria implacabile ha
+          portato al <strong>Chapter 11</strong> sia <strong>Omega Therapeutics</strong> (febbraio 2025) sia
+          <strong>Sangamo Therapeutics</strong> (giugno 2026, con acquisizione degli asset ZFP e capsidi da parte di
+          <strong>Eli Lilly</strong> per 50 milioni di dollari). Filtra la mappa delle aziende e analizza i dati clinici
+          ad interim presentati a EASL 2026.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-ink">Osservatorio Pipeline &amp; Stato Societario (Novembre
+              2026)</h3>
+            <p class="text-xs text-muted">Clicca su una riga per aprire l’audit tecnico dettagliato dei dati clinici,
+              preclinici o fallimentari.</p>
+          </div>
+          <div id="pipelineFilters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="all"
+              class="pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition">Tutte
+              (6)</button>
+            <button type="button" data-filter="clinical"
+              class="pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Clinica
+              Attiva 2026</button>
+            <button type="button" data-filter="preclinical"
+              class="pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Preclinica
+              / IND</button>
+            <button type="button" data-filter="restructured"
+              class="pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Chapter
+              11 / M&amp;A</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-borderwarm text-[11px] font-mono uppercase text-muted">
+                <th class="py-3 pr-3">Azienda</th>
+                <th class="py-3 px-3">Candidato (Trial)</th>
+                <th class="py-3 px-3">Bersaglio / Indicazione</th>
+                <th class="py-3 px-3">Piattaforma / Vettore</th>
+                <th class="py-3 pl-3">Stato (Nov 2026)</th>
+              </tr>
+            </thead>
+            <tbody id="pipelineTableBody" class="divide-y divide-borderwarm"></tbody>
+          </table>
+        </div>
+
+        <div id="pipelineDetailBox"
+          class="bg-subtle/80 border border-borderwarm rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase text-tealsci font-semibold">Late-Breaking Abstract EASL 2026 · J
+              Hepatol 84:S8–S9</span>
+            <h3 class="font-serif text-xl font-bold text-ink"><em>TUNE-401</em> nell’Epatite B Cronica: cccDNA episomale
+              vs DNA integrato</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              L’epatite B cronica (~250 milioni di pazienti) resiste agli analoghi nucleos(t)idici perché persiste come
+              minicromosoma <span class="font-mono">cccDNA</span> e DNA integrato (<span
+                class="font-mono">intDNA</span>). Tagliare <span class="font-mono">intDNA</span> con nucleasi rischia
+              traslocazioni cromosomiche umane; metilarlo lo silenzia senza tagli. Esplora i due grafici dei dati ad
+              interim (N=26):
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-hbv="biomarkers"
+              class="hbv-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-tealsci text-white transition">Clearance
+              Biomarcatori cccDNA</button>
+            <button type="button" data-hbv="hbsag"
+              class="hbv-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Cinetica
+              HBsAg Multi-Dose (MD3)</button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="hbvChart"></canvas>
+        </div>
+
+        <div id="hbvCaption" class="text-xs text-muted bg-subtle/70 rounded-lg p-3.5 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <section id="riprogrammazione" class="space-y-8 pt-4 border-t border-borderwarm">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">Modulo 04 ·
+          Riprogrammazione Cellulare Parziale</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">Ringiovanimento biologico, orologi stocastici e
+          la controversia del "backup"</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Mentre l’editing locus-specifico corregge un singolo interruttore patologico, la <strong>riprogrammazione
+            cellulare parziale</strong> ambisce a spostare indietro l’intero stato epigenetico di una cellula
+          invecchiata senza cancellarne l’identità differenziata. L’espressione continua dei fattori di Yamanaka
+          (<strong>OSKM</strong>; Takahashi &amp; Yamanaka, <em>Cell</em>, 2006/2007) è letale <em>in vivo</em> perché
+          induce teratomi (Abad et al., <em>Nature</em>, 2013) e morte per insufficienza epatica e intestinale (Parras
+          et al., <em>Nat Aging</em>, 2023). Impulsi ciclici brevi o privi di <em>c-MYC</em> (<strong>OSK</strong>;
+          Ocampo et al., <em>Cell</em>, 2016; Lu et al., <em>Nature</em>, 2020; Browder et al., <em>Nat Aging</em>,
+          2022) hanno invece invertito aspetti della cosiddetta <strong>deriva mesenchimale (<em>mesenchymal
+              drift</em>)</strong> descritta da Altos Labs (Lu et al., <em>Cell</em>, 2025/2026) ed esteso del 109% la
+          durata di vita <em>residua</em> in topi di 124 settimane (Macip et al., <em>Cell Reprogram</em>, 2024).
+          Tuttavia, tre filoni di ricerca (2023–2026) impongono cautela radicale contro il mito della "reinstallazione
+          del software".
+        </p>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase text-terracotta font-semibold">Mappa Industriale Q4 2026</span>
+            <h3 class="font-serif text-xl font-bold text-ink">L’inversione tra capitali raccolti e avanzamento clinico
+              sull’uomo</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Confronto tra capitali raccolti (milioni USD, scala log/comparativa) e stato clinico reale nel Q4 2026:
+              <strong>Life Biosciences</strong>, la meno capitalizzata tra i pionieri, è stata la prima a raggiungere
+              dati umani con <span class="font-mono">ER-100</span> (ottobre 2026). Clicca su un’azienda per i dettagli.
+            </p>
+          </div>
+          <div id="reprogCompanyBtns" class="flex flex-wrap gap-1.5">
+            <button type="button" data-comp="0"
+              class="comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition">Life
+              Biosciences</button>
+            <button type="button" data-comp="1"
+              class="comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Altos
+              Labs</button>
+            <button type="button" data-comp="2"
+              class="comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">NewLimit</button>
+            <button type="button" data-comp="3"
+              class="comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition">Retro
+              Biosciences</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="capitalChart"></canvas>
+            </div>
+          </div>
+          <div id="reprogCompanyCard"
+            class="lg:col-span-5 bg-subtle/80 border border-borderwarm rounded-xl p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="space-y-1">
+          <span class="text-xs font-mono uppercase text-terracotta font-semibold">Audit Metodologico &amp;
+            Falsificazionismo</span>
+          <h3 class="font-serif text-xl font-bold text-ink">Quattro verifiche critiche su orologi epigenetici, topi ICE,
+            cocktail chimici e <em>ER-100</em></h3>
+          <p class="text-xs sm:text-sm text-muted">Seleziona una scheda per esaminare i dati sperimentali che
+            ridimensionano il trionfalismo divulgativo.</p>
+        </div>
+
+        <div id="critiqueTabs" class="flex flex-wrap gap-2 border-b border-borderwarm pb-3">
+          <button type="button" data-crit="0"
+            class="crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white transition">1. Orologi
+            Stocastici &amp; AdaptAge</button>
+          <button type="button" data-crit="1"
+            class="crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-subtle text-muted hover:text-ink transition">2.
+            Controversia Topi ICE</button>
+          <button type="button" data-crit="2"
+            class="crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-subtle text-muted hover:text-ink transition">3.
+            Tossicità Chimica (Aging Cell 2026)</button>
+          <button type="button" data-crit="3"
+            class="crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-subtle text-muted hover:text-ink transition">4.
+            Caveat su ER-100 nell’Uomo</button>
+        </div>
+
+        <div id="critiqueContent" class="text-xs sm:text-sm leading-relaxed text-ink/90 space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="colli-bottiglia" class="space-y-8 pt-4 border-t border-borderwarm">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-tealsci font-semibold">Modulo 05 · Roadmap 2026–2030
+          &amp; Bibliografia</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">I quattro colli di bottiglia ingegneristici e il
+          bivio regolatorio</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Sfrondata da ogni retorica futuristica, la traiettoria dell’epigenetica programmabile tra il 2026 e il 2030
+          dipenderà dalla risoluzione di quattro colli di bottiglia rigorosamente quantitativi e dalla ridefinizione
+          giuridica tra terapie che tagliano il genoma e farmaci che modulano esclusivamente la cromatina.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-tealsci">BOTTLENECK 01 · SPECIFICITÀ</span>
+            <span class="font-mono text-[11px] bg-subtle px-2 py-0.5 rounded">WGBS / WGMS &gt;30M CpG</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ink">Audit del Metiloma Off-Target a Singola Base</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Poiché la tasca catalitica di DNMT3A riconosce qualunque dinucleotide CG accessibile, la metilazione
+            aspecifica indipendente dalla guida resta un rischio strutturale. Saggi parziali (RRBS o microarray) non
+            bastano: solo il <strong>Whole-Genome Bisulfite/Methylome Sequencing (WGBS/WGMS)</strong> profondo su oltre
+            30 milioni di CpG incrociato con RNA-seq certifica l’assenza di perturbazioni trascrizionali vicine.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-tealsci">BOTTLENECK 02 · DELIVERY EXTRA-EPATICO</span>
+            <span class="font-mono text-[11px] bg-subtle px-2 py-0.5 rounded">MyoAAV · BI-hTFR1 · VLP</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ink">Superare il Tropismo Naturale per il Fegato</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Le LNP convenzionali (e le <span class="font-mono">GalNAc-LNP</span> per ASGPR) si accumulano naturalmente
+            negli epatociti. Estendere l’epigenetica a muscolo, cuore e cervello richiede vettori di nuova generazione:
+            i capsidi miotropici <strong>MyoAAV</strong> (Tabebordbar et al., <em>Cell</em>, 2021); il capside
+            <strong>BI-hTFR1</strong> ingegnerizzato per legare il recettore umano della transferrina TfR1 sulla
+            barriera emato-encefalica (<strong>40–50× più espressione nel SNC</strong> rispetto ad AAV9 in topi
+            <em>TFRC</em> umanizzati; Huang et al., <em>Science</em>, 2024); particelle simil-virali (VLP) e nuove LNP
+            extra-epatiche.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-terracotta">BOTTLENECK 03 · CINETICA DI ESPOSIZIONE</span>
+            <span class="font-mono text-[11px] bg-subtle px-2 py-0.5 rounded">mRNA-LNP vs AAV-Tet</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ink">Finestra Temporale &amp; Ridosabilità</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Nell’editing locus-specifico serve un impulso breve ma sufficiente ad agganciare DNMT1 (mRNA-LNP o circuiti
+            auto-silenzianti come CHARM). Nella riprogrammazione parziale la finestra è strettissima: esposizioni
+            insufficienti sono inerti, esposizioni prolungate causano perdita di identità o tossicità d’organo. I
+            sistemi AAV inducibili da doxiciclina (<span class="font-mono">ER-100</span>) restano esposti a risposte
+            anticorpali anti-AAV2 e difficoltà di ridosaggio.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-terracotta">BOTTLENECK 04 · QUADRO REGOLATORIO 2026</span>
+            <span class="font-mono text-[11px] bg-subtle px-2 py-0.5 rounded">FDA · EMA · UK MHRA</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ink">LTFU a 15 Anni vs Ridefinizione GTMP</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            La linea guida finale <strong>FDA</strong> (gennaio 2024, Docket FDA-2021-D-0398) raccomanda saggi
+            <em>genome-wide</em> ortogonali e un <strong>follow-up a lungo termine (LTFU) fino a 15 anni</strong>,
+            affiancata dalle bozze FDA del febbraio e aprile 2026 su <em>plausible mechanism</em> e NGS. In Europa,
+            mentre l’EMA applica il quadro ATMP, nel maggio 2026 la britannica <strong>MHRA</strong> ha avviato una
+            consultazione per chiarire che i farmaci che modulano l’espressione genica <strong>senza modificare la
+              sequenza del DNA</strong> non dovrebbero essere automaticamente classificati come GTMP.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-ink text-paper rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="text-xs font-mono uppercase tracking-wider text-teallight">Sintesi Finale · Farmacologia della
+          Cromatina</div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">Meno fantascienza, più fisica della cromatina
+        </h3>
+        <p class="text-sm sm:text-base text-paper/85 leading-relaxed">
+          La cellula non contiene un sistema operativo digitale che attende un comando <em>"ripristina impostazioni di
+            fabbrica"</em>. Contiene una macchina biofisica a stati multipli, dove metilazione covalente, traslocazione
+          nucleosomica, topologia 3D e rumore stocastico si intrecciano senza soluzione di continuità. Quando
+          interveniamo con <strong>precisione chirurgica su singoli loci patologici</strong> — silenziando il cccDNA
+          dell’epatite B in <span class="font-mono text-teallight">TUNE-401</span> e <span
+            class="font-mono text-teallight">CRMA-1001</span>, mirando alla ri-metilazione di D4Z4 in <span
+            class="font-mono text-teallight">EPI-321</span>, o spegnendo <em>PCSK9</em>, <em>PRNP</em> e <em>SCN9A</em>
+          senza tagli — quella macchina risponde già oggi in modo prevedibile, ereditabile e reversibile. Non siamo alla
+          vigilia dell’immortalità biologica, ma siamo entrati a pieno titolo nell’era della <strong>farmacologia della
+            cromatina</strong>.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-ink">Referenze Scientifiche &amp; Fonti Cliniche (52 Voci)</h3>
+            <p class="text-xs text-muted">Cerca per autore, rivista, gene o trial clinico oppure filtra per area
+              tematica.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="search" id="refSearch" placeholder="Cerca autore, rivista, gene, NCT..."
+              class="px-3 py-1.5 rounded-lg border border-borderwarm bg-paper text-xs text-ink focus:outline-none focus:border-tealsci" />
+            <select id="refCategory"
+              class="px-3 py-1.5 rounded-lg border border-borderwarm bg-paper text-xs text-ink focus:outline-none focus:border-tealsci">
+              <option value="all">Tutte le categorie (52)</option>
+              <option value="biofisica">1. Biofisica &amp; Epigenetica Fondamentale</option>
+              <option value="editing">2. Editing Epigenomico &amp; PCSK9</option>
+              <option value="clinica">3. Trial Clinici &amp; Aziende 2026</option>
+              <option value="riprogrammazione">4. Riprogrammazione Parziale &amp; Orologi</option>
+              <option value="regolatorio">5. Delivery &amp; Quadro Regolatorio</option>
+            </select>
+          </div>
+        </div>
+        <div id="refCount" class="text-xs font-mono text-muted">Visualizzate 52 di 52 referenze</div>
+        <ol id="referencesList"
+          class="space-y-2.5 text-xs text-ink/90 leading-relaxed max-h-[480px] overflow-y-auto pr-2 divide-y divide-borderwarm/60">
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-borderwarm bg-subtle/50 py-8 mt-12">
+    <div
+      class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>Analisi redazionale e data visualization basate su letteratura peer-reviewed (2006–2026) e registri clinici
+        internazionali.</div>
+      <div class="font-mono">Nessuna raccomandazione clinica o finanziaria · Aggiornato Q4 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const paradigmData = [
+      {
+        title: "Separazione Fisica tra Supporto ed Esecuzione",
+        vonNeumann: "Disaccoppiamento netto tra memoria (RAM/SSD) e unità di calcolo (CPU). Il codice può essere sovrascritto o copiato senza alterare la struttura fisica del silicio.",
+        chromatin: "Accoppiamento fisico totale: il DNA è avvolto attorno agli ottameri istonici (nucleosomi), ripiegato in domini TAD da 185 kb e regolato da modifiche covalenti (5mC) che alterano direttamente la meccanica e l'accessibilità del polimero."
+      },
+      {
+        title: "Specificità di Indirizzamento degli Enzimi",
+        vonNeumann: "Indirizzamento deterministico tramite registri e puntatori di memoria univoci (indirizzi esadecimali).",
+        chromatin: "Paradosso del reclutamento (Ptashne, PNAS 2013): DNMT3A/3B, istone acetiltransferasi e deacetilasi non riconoscono sequenze specifiche di DNA. Agiscono solo dove vengono reclutati da fattori di trascrizione o lncRNA con legame sequenza-specifico."
+      },
+      {
+        title: "Natura del Segnale & Regolazione",
+        vonNeumann: "Stati binari discreti (0 / 1), transizioni sincrone governate da un clock di sistema deterministico.",
+        chromatin: "Sistema analogico, stocastico e dissipativo: la trascrizione avviene a impulsi casuali (transcriptional bursting; Raj & van Oudenaarden, Cell 2008) e i rimodellatori SWI/SNF consumano ATP per far scorrere i nucleosomi di 1–2 bp per ciclo."
+      },
+      {
+        title: "Ripristino & Copia di Backup",
+        vonNeumann: "Possibilità di eseguire un 'factory reset' o ripristinare un'immagine di sistema integra senza perdita di identità funzionale.",
+        chromatin: "Nessun backup digitale: gli orologi epigenetici accumulano sia danno sia adattamenti protettivi (AdaptAge; Ying et al., Nat Aging 2024). Resettare globalmente la cromatina rischia perdita di identità cellulare, teratomi o tossicità metabolica."
+      }
+    ];
+
+    const chromatinLayers = [
+      {
+        tag: "LIVELLO 01 · MEMORIA COVALENTE DEL DNA",
+        title: "Metilazione Covalente (5mC), Mantenimento DNMT1 e Ossidazione TET",
+        writers: "DNMT3A, DNMT3B + cofattore non catalitico DNMT3L (scrittura de novo); DNMT1 (mantenimento mitotico su siti emi-metilati durante la fase S).",
+        erasers: "Diossigenasi TET1, TET2, TET3 (dipendenti da Fe(II), O2 e α-chetoglutarato): ossidano iterativamente 5mC → 5hmC → 5fC → 5caC fino al ripristino della citosina non modificata.",
+        mechanism: "Il trasferimento di un gruppo metilico in posizione 5 della citosina nei dinucleotidi CpG rappresenta il meccanismo più prossimo a una memoria non volatile nella cellula eucariotica. Durante la replicazione del DNA, DNMT1 riconosce i siti emi-metilati sul filamento parentale e ripristina simmetricamente la metilazione sul filamento neosintetizzato, consentendo l'ereditarietà mitotica del silenziamento.",
+        leverage: "Bersaglio primario degli editor epigenetici hit-and-run (CRISPRoff, EvoETR-8, PCSK9-EE, TUNE-401, EPI-321): un impulso transitorio di DNMT3A/3L installa il marchio, che viene poi perpetuato indefinitamente da DNMT1 endogena."
+      },
+      {
+        tag: "LIVELLO 02 · MECCANICA NUCLEOSOMICA & CODICE ISTONICO",
+        title: "Modifiche Post-Traduzionali degli Istoni & Rimodellatori ATP-Dipendenti",
+        writers: "Acetiltransferasi (p300/CBP → H3K27ac attivatorio), metiltransferasi (PRC2/EZH2 → H3K27me3; SUV39H1/SETDB1 → H3K9me3 repressivo).",
+        erasers: "Istona deacetilasi (HDAC1–11), demetilasi Jumonji-C e LSD1/KDM1A; complessi meccanici SWI/SNF, ISWI, CHD e INO80.",
+        mechanism: "Oltre ai marchi chimici sulle code istoniche (spesso conseguenza della trascrizione più che causa prima; Henikoff & Shilatifard, 2011), i rimodellatori multi-subunità convertono l'idrolisi di ATP in lavoro meccanico: ancorandosi alla posizione superelicale SHL2 dell'ottamero istonico, traslocano il DNA con un meccanismo wave-ratchet-wave di 1–2 paia di basi per ciclo, facendo scorrere o espellendo i nucleosomi.",
+        leverage: "Il dominio KRAB (ZNF10) recluta KAP1/TRIM28 e SETDB1 per depositare H3K9me3, chiudendo fisicamente la cromatina e cooperando con DNMT3A/3L per innescare il silenziamento stabile."
+      },
+      {
+        tag: "LIVELLO 03 · ARCHITETTURA SPAZIALE 3D",
+        title: "Domini Topologicamente Associati (TAD) e Anse Cromatiniche CTCF-Coesina",
+        writers: "Proteina isolante CTCF (in omodimeri con orientamento convergente) + complessi ad anello di coesina (estrusione delle anse).",
+        erasers: "Fattore di rilascio della coesina WAPL e metilazione dei siti di legame CTCF (che impedisce l'ancoraggio di CTCF e fonde domini adiacenti).",
+        mechanism: "Le mappe in situ Hi-C ad alta risoluzione (Dixon et al., Nature 2012; Rao et al., Cell 2014) dimostrano che i cromosomi si organizzano in TAD alla scala della megabase che confinano la diffusione dell'eterocromatina, al cui interno si formano ~10.000 anse cromatiniche (lunghezza mediana 185 kb) che mettono a contatto fisico enhancer distali e promotori bersaglio.",
+        leverage: "La metilazione mirata dei siti CTCF ai confini di un dominio isolato permette di alterare la topologia 3D di oncogeni come MYC (approccio pionieristico di Omega Therapeutics con OTX-2002)."
+      },
+      {
+        tag: "LIVELLO 04 · IMPALCATURE TRASCRIZIONALI",
+        title: "RNA Lunghi Non Codificanti (lncRNA >200 nt) e Condensati Nucleari",
+        writers: "RNA Polimerasi II (trascrizione di migliaia di loci lncRNA tessuto-specifici).",
+        erasers: "Esosoma nucleare e degradazione regolata dell'RNA.",
+        mechanism: "Gli lncRNA agiscono come impalcature modulari in cis (sul cromosoma d'origine, come XIST nell'inattivazione del cromosoma X) o in trans, reclutando complessi rimodellatori della cromatina su loci specifici e organizzando corpi nucleari privi di membrana tramite separazione di fase (Statello et al., Nat Rev Mol Cell Biol 2021).",
+        leverage: "Forniscono specificità di indirizzo in assenza di sequenze proteiche di legame al DNA e rappresentano sia bersagli terapeutici sia strumenti di guida modulare."
+      }
+    ];
+
+    const pcsk9Datasets = {
+      pcsk9: {
+        label: "Riduzione PCSK9 Circolante (%)",
+        unit: "%",
+        max: 100,
+        values: [50, 75, 90, 90, 75],
+        notes: [
+          "ZFP-ETR (Cappelluti et al., Nature 2024): ~50% riduzione PCSK9 nei topi seguita fino a 330 giorni.",
+          "EvoETR-8 (Cappelluti et al., Nature 2024): costrutto all-in-one ottimizzato, ~75% riduzione PCSK9 al giorno 43.",
+          "PCSK9-EE (Tremblay et al., Nat Med 2025): ~90% riduzione PCSK9 nei macachi cynomolgus dopo singola dose.",
+          "EpiReg-T (Mao et al., Nat Biotechnol 2025): regolatore TALE con >90% riduzione PCSK9 nei macachi per 343 giorni.",
+          "TEMPO (Tune Therapeutics, ASGCT): 75% riduzione PCSK9 nei dati preclinici."
+        ]
+      },
+      ldl: {
+        label: "Riduzione Colesterolo LDL (%)",
+        unit: "%",
+        max: 100,
+        values: [18, 29, 70, 65, 56],
+        notes: [
+          "ZFP-ETR (Nature 2024): riduzione moderata nei topi wild-type (~18% stimato da dimezzamento PCSK9 murino).",
+          "EvoETR-8 (Nature 2024): riduzione significativa del 29% del colesterolo LDL (-26% colesterolo totale al giorno 30).",
+          "PCSK9-EE (Nat Med 2025): abbattimento medio del ~70% del colesterolo LDL nei primati non umani.",
+          "EpiReg-T (Nat Biotechnol 2025): marcata e sostenuta riduzione del colesterolo LDL nei primati parallelamente al calo >90% di PCSK9.",
+          "TEMPO (Tune Therapeutics, ASGCT): riduzione del 56% del colesterolo LDL."
+        ]
+      },
+      days: {
+        label: "Durata Massima Riportata (Giorni)",
+        unit: " gg",
+        max: 400,
+        values: [330, 43, 365, 343, 365],
+        notes: [
+          "ZFP-ETR (Nature 2024): 330 giorni nel topo, inclusa resistenza alla rigenerazione dopo epatectomia parziale.",
+          "EvoETR-8 (Nature 2024): finestra di valutazione primaria pubblicata a 43 giorni con metilazione 1,9× superiore.",
+          "PCSK9-EE (Nat Med 2025): almeno 1 anno (365 gg) nei topi transgenici umanizzati e durata estesa nei macachi.",
+          "EpiReg-T (Nat Biotechnol 2025): 343 giorni di silenziamento continuo nei primati non umani.",
+          "TEMPO (Tune Therapeutics): ≥85 giorni metilazione murina; repressione clinicamente rilevante >1 anno nei macachi."
+        ]
+      }
+    };
+
+    const pipelineData = [
+      {
+        company: "Tune Therapeutics",
+        candidate: "TUNE-401 (NCT06671093)",
+        target: "HBV cccDNA & intDNA / Epatite B cronica",
+        platform: "dCas9 + repressore metilante (TEMPO) / LNP-mRNA",
+        statusLabel: "Fase 1b/2a Attiva (Dati EASL 2026)",
+        category: "clinical",
+        badgeClass: "bg-teallight text-tealsci",
+        detail: "<strong>Audit Clinico (EASL 2026, Barcellona; N=26):</strong> Co-fondata da Charles Gersbach e Fyodor Urnov (Serie B >$175M nel gen 2025). Ai livelli di dose 3 e 4 (0,65 e 0,85 mg/kg), TUNE-401 ha azzerato biomarcatori trascritti dal cccDNA: pgRNA (57,1% HBeAg-neg), HBeAg (60% HBeAg-pos con sieroconversione) e HBcrAg (100% dei positivi al basale), con durabilità >17 mesi dalla singola dose iniziale. Nella coorte multi-dose MD3 (0,65 mg/kg), HBsAg è sceso al 91,9% dopo la prima dose e al 7,0% dopo la seconda. Sicurezza: nessuna tossicità additiva o alterazione della bilirubina; 3 SAE infusionali legate a LNP risolte entro ~24h e rialzi transitori asintomatici di ALT/AST Grado ≥3 in 4 pazienti. Fase 2 prevista fine 2026."
+      },
+      {
+        company: "Epicrispr Biotechnologies",
+        candidate: "EPI-321 (NCT06907875)",
+        target: "Locus 4q35 D4Z4 (DUX4) / Distrofia FSHD1",
+        platform: "dCasMINI (529 aa) + sistema duale (GEMS) / AAVrh74",
+        statusLabel: "Fase 1/2 Attiva (Dati 6 mesi 2026)",
+        category: "clinical",
+        badgeClass: "bg-teallight text-tealsci",
+        detail: "<strong>Audit Clinico (Cutoff 12 mag 2026 / World Muscle Society):</strong> Nella FSHD1, la contrazione D4Z4 (<10 ripetizioni su allele 4qA) ipometila il locus e de-reprime il gene tossico DUX4. EPI-321 usa CasMINI miniaturizzato in AAVrh74 con promotore muscolo-specifico. Su 9 pazienti trattati (coorti 2×10¹³ e 4×10¹³ vg/kg), nei 3 valutabili a 6 mesi (Coorte 1) la MRI whole-body assistita da AI ha mostrato un guadagno medio di ~370 mL (~0,8 libbre, range 0,5–1,3 lb) di volume muscolare magro (singoli muscoli fino a +15%), trend positivi di forza, calo del cfDNA legato a DUX4 e 0 SAE su tutti i 9 pazienti. <em>Caveat metodologico:</em> studio in aperto non controllato con placebo su n=3 valutabili; dati bioptici diretti di metilazione D4Z4 ed espressione DUX4 (previsti a 3 e 12 mesi) non ancora divulgati."
+      },
+      {
+        company: "nChroma Bio",
+        candidate: "CRMA-1001 (NCT07200193)",
+        target: "HBV cccDNA & intDNA / Epatite B cronica",
+        platform: "dCas9-silencer (EE7000) / LNP-mRNA",
+        statusLabel: "Fase 1/2 Attiva (Dosato Gen 2026)",
+        category: "clinical",
+        badgeClass: "bg-teallight text-tealsci",
+        detail: "<strong>Audit Clinico & Preclinico:</strong> Nata nel dicembre 2024 dalla fusione tra Chroma Medicine e Nvelop Therapeutics. Ha dosato il primo paziente nello studio di Fase 1/2 il 28 gennaio 2026 a Hong Kong. Progettato per silenziare simmetricamente sia il cccDNA episomale sia il DNA virale integrato (intDNA): nello studio pubblicato su <em>Nature Biomedical Engineering</em> (settembre 2026), tre dosi nei modelli murini hanno portato fino al 90% degli animali a livelli non rilevabili di HBsAg e HBV DNA a 6 mesi, senza off-target rilevabili nel genoma umano."
+      },
+      {
+        company: "Navega Therapeutics",
+        candidate: "NT-Z001 (Pre-IND)",
+        target: "SCN9A (NaV1.7) / Dolore neuropatico cronico",
+        platform: "Repressore Zinc Finger AI-ottimizzato / AAV9",
+        statusLabel: "Preclinica IND-Enabling (Grant $4M)",
+        category: "preclinical",
+        badgeClass: "bg-subtle text-ink",
+        detail: "<strong>Audit Preclinico:</strong> Basata sui lavori di Moreno, Alemán e Prashant Mali (<em>Sci Transl Med</em>, 2021, <em>pain LATER</em>), sviluppa una terapia genica intratecale non oppioide per il dolore neuropatico (es. nevralgia del trigemino). Nel febbraio 2025 ha ricevuto un finanziamento di 4 milioni di dollari dal CIRM per gli studi IND-enabling e avviato la produzione GMP con Charles River."
+      },
+      {
+        company: "Sangamo Therapeutics",
+        candidate: "ST-506 (prioni) · ST-503 (dolore)",
+        target: "PRNP / SCN9A (NaV1.7)",
+        platform: "Repressori Zinc Finger / Capside STAC-BBB",
+        statusLabel: "Chapter 11 (Giu 2026) → Asset a Eli Lilly",
+        category: "restructured",
+        badgeClass: "bg-terralight text-terracotta",
+        detail: "<strong>Audit Societario & Scientifico:</strong> Nonostante la pubblicazione su <em>Science Translational Medicine</em> (marzo 2026) che dimostrava la repressione del 50% di SCN9A nei primati a 6 mesi con ST-503 e gli accordi 2024 con Genentech e Astellas per il capside neurotropico STAC-BBB, Sangamo ha presentato istanza di Chapter 11 nel giugno 2026. Nell'asta fallimentare dell'agosto–settembre 2026, <strong>Eli Lilly</strong> ha acquisito per 50 milioni di dollari in contanti la piattaforma ZFP, i capsidi e il programma anti-prioni ST-506, confermando il consolidamento del settore nelle mani di Big Pharma."
+      },
+      {
+        company: "Omega Therapeutics",
+        candidate: "OTX-2002 (NCT05497453)",
+        target: "Dominio isolato MYC / Carcinoma epatocellulare",
+        platform: "mRNA bicistronico ZFP-KRAB-DNMT / LNP",
+        statusLabel: "Chapter 11 (Feb 2025) · Liquidata",
+        category: "restructured",
+        badgeClass: "bg-terralight text-terracotta",
+        detail: "<strong>Audit Societario & Lezione Traslazionale:</strong> Prima azienda a portare in clinica un controllore epigenomico in mRNA-LNP (studio MYCHELANGELO I, n=24, 19 pazienti HCC). Sebbene la Fase 1 abbia dimostrato la prova di meccanismo (metilazione mirata e riduzione di MYC), in oncologia solida ad alta proliferazione il farmaco richiedeva infusioni endovenose croniche ogni due settimane (0,12 mg/kg), modello insostenibile finanziariamente: programma sospeso a fine 2024, Chapter 11 nel febbraio 2025 e liquidazione nell'agosto 2025."
+      }
+    ];
+
+    const reprogCompanies = [
+      {
+        name: "Life Biosciences",
+        funding: 158,
+        stage: "Fase 1 Attiva sull'Uomo (NCT07290244)",
+        tech: "AAV2-OSK intravitreale inducibile da doxiciclina orale (8 settimane / 56 giorni)",
+        summary: "<strong>Il paradosso del capitale:</strong> Con ~$158M raccolti (molto meno di Altos o NewLimit), è stata la prima a ottenere l'autorizzazione IND FDA (28 gen 2026), dosare il primo paziente (9 giu 2026) e presentare i primi dati di sicurezza umani a 56 giorni (8 ott 2026, Eyecelerator @ AAO). Nei primi 3 pazienti con glaucoma (2×10¹¹ vg): 0 DLT, 0 SAE attribuiti a ER-100, via libera del DSMB all'escalation a 6×10¹¹ vg."
+      },
+      {
+        name: "Altos Labs",
+        funding: 3000,
+        stage: "Preclinica & Piattaforma Ex Vivo (0 Trial Umani)",
+        tech: "Riprogrammazione parziale (inversione del mesenchymal drift) + piccole molecole Dorian",
+        summary: "<strong>Massima capitalizzazione, prudenza clinica:</strong> Lanciata nel 2022 con $3 miliardi impegnati. Ha formalizzato il concetto di <em>mesenchymal drift</em> (Cell, ott 2025 e mag 2026), nominato Joan Mannick CMO (ago 2025) e acquisito Dorian Therapeutics. All'ottobre 2026 non registra alcun trial su ClinicalTrials.gov (dopo le uscite nel 2026 di Peter Walter e Steve Horvath) e punta alla riprogrammazione <em>ex vivo</em> di organi da donatore su perfusione normotermica."
+      },
+      {
+        name: "NewLimit",
+        funding: 590,
+        stage: "Preclinica Avanzata (Clinica prevista 2027)",
+        tech: "Modello AI Ambrosia + impulsi transitori di mRNA-LNP con TF inediti (no Yamanaka)",
+        summary: "<strong>Approccio non-virale e non-Yamanaka:</strong> Co-fondata da Brian Armstrong, Blake Byers e Jacob Kimmel. Ha chiuso un round Serie C da $435M nel giugno 2026 (valutazione ~$3,1B, Founders Fund + Eli Lilly Ventures). Usa mRNA-LNP a degradazione rapida per evitare sia i vettori virali sia il rischio oncogenico di OSKM, riportando potenza 1,6× e selettività 8× negli epatociti umani verso l'ingresso clinico nel 2027."
+      },
+      {
+        name: "Retro Biosciences",
+        funding: 180,
+        stage: "Clinica su Autofagia (RTR242); Riprogrammazione Preclinica",
+        tech: "AAV locale (ginocchio/orecchio) + fattori RetroSOX/RetroKLF disegnati con OpenAI GPT-4b micro",
+        summary: "<strong>Doppio binario:</strong> Sostenuta da Sam Altman, è entrata in clinica nel dicembre 2025 con una piccola molecola autofagica per l'Alzheimer (RTR242), mentre la riprogrammazione tissutale resta preclinica. Nell'agosto 2025 Retro e OpenAI hanno annunciato i fattori ingegnerizzati RetroSOX e RetroKLF tramite GPT-4b micro, riportando >50× marcatori staminali in fibroblasti <em>in vitro</em> (dati aziendali non peer-reviewed)."
+      }
+    ];
+
+    const critiqueDetails = [
+      {
+        title: "1. Gli orologi epigenetici misurano anche rumore stocastico e adattamenti protettivi",
+        body: `<p>Dal primo orologio pan-tissutale di <strong>Steve Horvath (<em>Genome Biology</em>, 2013: 353 CpG, r=0,96–0,97, errore mediano 2,9 anni)</strong> agli orologi di seconda e terza generazione come <strong>GrimAge</strong> (Lu et al., 2019) e <strong>DunedinPACE</strong> (Belsky et al., <em>eLife</em>, 2022: 173 CpG calibrati su 20 anni di declino d'organo), l'inversione dell'orologio è stata spesso equiparata al ringiovanimento causale.</p>
+               <p>Nel maggio 2024, <strong>David Meyer e Björn Schumacher (<em>Nature Aging</em>)</strong> hanno dimostrato che è possibile costruire orologi altrettanto precisi simulando <strong>esclusivamente l'accumulo di errori stocastici casuali</strong> di mantenimento della metilazione (~95–99,9% per siti metilati, ~95% per siti non metilati), senza alcun programma deterministico dell'invecchiamento. Nello stesso anno, <strong>Kejun Ying, Vadim Gladyshev e colleghi (<em>Nature Aging</em>, 2024)</strong> hanno sviluppato orologi causalmente arricchiti (<strong>CausAge, DamAge, AdaptAge</strong>), dimostrando che il metiloma senescente mescola danni deleteri (<span class="font-mono">DamAge</span>) e <strong>risposte adattative benefiche (<span class="font-mono">AdaptAge</span>)</strong>. Azzerare indiscriminatamente l'epigenoma rischia di cancellare anche i compensi fisiologici dell'organismo.</p>`
+      },
+      {
+        title: "2. La controversia sulla 'Teoria dell'Informazione dell'Invecchiamento' e i topi ICE",
+        body: `<p>Nel gennaio 2023, <strong>Yang, Sinclair e colleghi (<em>Cell</em>; poi oggetto di erratum)</strong> hanno creato i topi <strong>ICE</strong> (<em>Inducible Changes to the Epigenome</em>), inducendo tagli al DNA tramite l'endonucleasi I-<em>Ppo</em>I: secondo gli autori, la riparazione ridistribuiva i modificatori cromatinici (calo di H3K27ac e H3K56ac, aumento di H3K122ac) accelerando del 50% gli orologi epigenetici e dimostrando l'esistenza di una 'copia di backup' giovanile ripristinabile con OSK.</p>
+               <p>La replica critica è stata netta: <strong>Bryan Teefy e Bérénice Benayoun (<em>Cell Metabolism</em>, 2023)</strong> hanno evidenziato che i tagli ripetuti di I-<em>Ppo</em>I attivano una massiccia risposta al danno mediata da <strong>p53</strong>, <strong>senescenza cellulare</strong> (infiammazione SASP) ed <strong>esaurimento delle nicchie staminali adulte</strong>, tutti meccanismi non-epigenetici. Parallelamente, <strong>Charles Brenner (<em>Arch Gerontol Geriatr</em>, 2023)</strong> e un commentario tecnico (<em>Matters Arising</em>) hanno segnalato possibili confondimenti genetici tra ceppi murini sui loci rDNA (129SvEv vs C57BL/6) e l'assenza di test funzionali d'organo dopo OSK nei topi ICE.</p>`
+      },
+      {
+        title: "3. Tossicità metabolica severa nella riprogrammazione chimica in vivo (Aging Cell, 2026)",
+        body: `<p>Per aggirare i vettori virali OSK, diversi gruppi hanno proposto cocktail di piccole molecole per indurre una 'riprogrammazione chimica' <em>in vivo</em>. Nel gennaio 2026, uno studio del laboratorio di <strong>Vadim Gladyshev su <em>Aging Cell</em> (Mitchell et al., 2026)</strong> ha testato questi protocolli tramite pompe osmotiche in topi maschi geneticamente eterogenei UM-HET3.</p>
+               <p>Il risultato ha evidenziato una finestra terapeutica assente: le basse dosi sono risultate tollerate ma <strong>completamente incapaci di ridurre l'età trascrittomica</strong> di fegato e reni, mentre le dosi elevate hanno indotto grave stress mitocondriale, <strong>accumulo tossico di gocce lipidiche</strong> in fegato e reni, <strong>danno renale acuto (AKI)</strong> e perdita di peso letale.</p>`
+      },
+      {
+        title: "4. Audit rigoroso dei primi dati clinici umani di ER-100 (Ottobre 2026)",
+        body: `<p>L'annuncio di <strong>Life Biosciences</strong> dell'8 ottobre 2026 (Eyecelerator @ AAO) sul trial <span class="font-mono">NCT07290244</span> rappresenta una pietra miliare regolatoria: in 3 pazienti con glaucoma ad angolo aperto trattati con AAV2-OSK (2×10¹¹ vg) attivato da doxiciclina orale per 56 giorni, non si sono verificati eventi avversi seri né tossicità dose-limitanti, e 2 partecipanti su 3 hanno mostrato miglioramenti alla perimetria di Humphrey (&ge;28% dei punti testati migliorati di &gt;4 dB).</p>
+               <p>Tuttavia, l'efficacia clinica resta interamente da dimostrare: si tratta di un comunicato aziendale non <em>peer-reviewed</em> su <strong>3 soggetti in aperto senza gruppo placebo</strong>, mentre in letteratura oftalmologica la perimetria automatizzata nel glaucoma presenta una variabilità <em>test-retest</em> quadratica media di <strong>4,39 &plusmn; 2,55 dB</strong>. Non sono inoltre stati divulgati la deviazione media globale né l'elettroretinogramma da pattern (pERG). Biologicamente, ER-100 può agire solo su cellule ganglionari retiniche sopravvissute ma disfunzionali, non rigenerare neuroni perduti.</p>`
+      }
+    ];
+
+    const referencesData = [
+      { id: 1, cat: "biofisica", text: "Allis CD, Jenuwein T. The molecular hallmarks of epigenetic control. Nat Rev Genet. 2016;17(8):487–500. doi:10.1038/nrg.2016.59" },
+      { id: 2, cat: "biofisica", text: "Wu X, Zhang Y. TET-mediated active DNA demethylation: mechanism, function and beyond. Nat Rev Genet. 2017;18(9):517–534. doi:10.1038/nrg.2017.33" },
+      { id: 3, cat: "biofisica", text: "Clapier CR, Iwasa J, Cairns BR, Peterson CL. Mechanisms of action and regulation of ATP-dependent chromatin-remodelling complexes. Nat Rev Mol Cell Biol. 2017;18(7):407–422. doi:10.1038/nrm.2017.26" },
+      { id: 4, cat: "biofisica", text: "Dixon JR, Selvaraj S, Yue F, et al. Topological domains in mammalian genomes identified by analysis of chromatin interactions. Nature. 2012;485(7398):376–380. doi:10.1038/nature11082" },
+      { id: 5, cat: "biofisica", text: "Rao SSP, Huntley MH, Durand NC, et al. A 3D map of the human genome at kilobase resolution reveals principles of chromatin looping. Cell. 2014;159(7):1665–1680. doi:10.1016/j.cell.2014.11.021" },
+      { id: 6, cat: "biofisica", text: "Statello L, Guo CJ, Chen LL, Huarte M. Gene regulation by long non-coding RNAs and its biological functions. Nat Rev Mol Cell Biol. 2021;22(2):96–118. doi:10.1038/s41580-020-00315-9" },
+      { id: 7, cat: "biofisica", text: "Ptashne M. Epigenetics: core misconcept. Proc Natl Acad Sci U S A. 2013;110(18):7101–7103. doi:10.1073/pnas.1305399110" },
+      { id: 8, cat: "biofisica", text: "Henikoff S, Shilatifard A. Histone modification: cause or cog? Trends Genet. 2011;27(10):389–396. doi:10.1016/j.tig.2011.06.006" },
+      { id: 9, cat: "biofisica", text: "Raj A, van Oudenaarden A. Nature, nurture, or chance: stochastic gene expression and its consequences. Cell. 2008;135:216–226. doi:10.1016/j.cell.2008.09.050" },
+      { id: 10, cat: "biofisica", text: "Bintu L, Yong J, Antebi YE, et al. Dynamics of epigenetic regulation at the single-cell level. Science. 2016;351(6274):720–724. doi:10.1126/science.aab2956" },
+      { id: 11, cat: "editing", text: "Haapaniemi E, Botla S, Persson J, Schmierer B, Taipale J. CRISPR-Cas9 genome editing induces a p53-mediated DNA damage response. Nat Med. 2018;24(7):927–930. doi:10.1038/s41591-018-0049-z" },
+      { id: 12, cat: "editing", text: "Kosicki M, Tomberg K, Bradley A. Repair of double-strand breaks induced by CRISPR-Cas9 leads to large deletions and complex rearrangements. Nat Biotechnol. 2018;36(8):765–771. doi:10.1038/nbt.4192" },
+      { id: 13, cat: "editing", text: "Tsuchida CA, et al. Mitigation of chromosome loss in clinical CRISPR-Cas9-engineered T cells. Cell. 2023;186(21):4567–4582.e20. doi:10.1016/j.cell.2023.08.041" },
+      { id: 14, cat: "editing", text: "Fiumara M, Ferrari S, Omer-Javed A, et al. Genotoxic effects of base and prime editing in human hematopoietic stem cells. Nat Biotechnol. 2024;42(6):877–891. doi:10.1038/s41587-023-01915-4" },
+      { id: 15, cat: "editing", text: "Gilbert LA, Larson MH, Morsut L, et al. CRISPR-mediated modular RNA-guided regulation of transcription in eukaryotes. Cell. 2013;154(2):442–451. doi:10.1016/j.cell.2013.06.044" },
+      { id: 16, cat: "editing", text: "Hilton IB, D'Ippolito AM, Vockley CM, et al. Epigenome editing by a CRISPR/Cas9-based acetyltransferase activates genes from promoters and enhancers. Nat Biotechnol. 2015;33(5):510–517. doi:10.1038/nbt.3199" },
+      { id: 17, cat: "editing", text: "Amabile A, Migliara A, Capasso P, et al. Inheritable silencing of endogenous genes by hit-and-run targeted epigenetic editing. Cell. 2016;167:219–232.e14. doi:10.1016/j.cell.2016.09.006" },
+      { id: 18, cat: "editing", text: "Nuñez JK, Chen J, Pommier GC, et al. Genome-wide programmable transcriptional memory by CRISPR-based epigenome editing. Cell. 2021;184(9):2503–2519.e17. doi:10.1016/j.cell.2021.03.025" },
+      { id: 19, cat: "editing", text: "Cappelluti MA, Mollica Poeta V, Valsoni S, et al. Durable and efficient gene silencing in vivo by hit-and-run epigenome editing. Nature. 2024;627(8003):416–423. doi:10.1038/s41586-024-07087-8" },
+      { id: 20, cat: "editing", text: "Tremblay F, Xiong Q, Shah SS, et al. A potent epigenetic editor targeting human PCSK9 for durable reduction of low-density lipoprotein cholesterol levels. Nat Med. 2025;31(4):1329–1338. doi:10.1038/s41591-025-03508-x" },
+      { id: 21, cat: "editing", text: "Mao S, et al. Design of optimized epigenetic regulators for durable gene silencing with application to PCSK9 in nonhuman primates. Nat Biotechnol. 2025;44(9):1516–1524. doi:10.1038/s41587-025-02838-y" },
+      { id: 22, cat: "editing", text: "Galonska C, Charlton J, Mattei AL, et al. Genome-wide tracking of dCas9-methyltransferase footprints. Nat Commun. 2018;9:597. doi:10.1038/s41467-017-02708-5" },
+      { id: 23, cat: "editing", text: "Neumann EN, Bertozzi TM, Wu E, et al. Brainwide silencing of prion protein by AAV-mediated delivery of an engineered compact epigenetic editor (CHARM). Science. 2024;384(6703):eado7082. doi:10.1126/science.ado7082" },
+      { id: 24, cat: "editing", text: "Charlesworth CT, Deshpande PS, Dever DP, et al. Identification of preexisting adaptive immunity to Cas9 proteins in humans. Nat Med. 2019;25(2):249–254. doi:10.1038/s41591-018-0326-x" },
+      { id: 25, cat: "editing", text: "Xu X, Chemparathy A, Zeng L, et al. Engineered miniature CRISPR-Cas system for mammalian genome regulation and editing (CasMINI). Mol Cell. 2021;81(20):4333–4345.e4. doi:10.1016/j.molcel.2021.08.008" },
+      { id: 26, cat: "editing", text: "Moreno AM, Alemán F, Catroli GF, et al. Long-lasting analgesia via targeted in situ repression of NaV1.7 in mice. Sci Transl Med. 2021;13(584):eaay9056. doi:10.1126/scitranslmed.aay9056" },
+      { id: 27, cat: "editing", text: "Samie M, Parman T, Jalan M, et al. Engineered zinc finger repressors induce a prolonged and selective repression of SCN9A in nociceptors of nonhuman primates. Sci Transl Med. 2026;18(842):eadu0217. doi:10.1126/scitranslmed.adu0217" },
+      { id: 28, cat: "clinica", text: "Gane EJ, Jucov A, Congdon K, et al. LBO-003 Tune-401: a first-in-class epigenetic silencer of HBV demonstrates deep and durable antiviral activity in the phase 1b/2a proof of concept Tune-401-001 study (NCT06671093). J Hepatol. 2026;84:S8–S9 (EASL Congress 2026, Barcellona)." },
+      { id: 29, cat: "clinica", text: "Development of an investigational epigenetic silencer therapy to transcriptionally inactivate viral DNA in chronic hepatitis B (CRMA-1001; trial clinico NCT07200193). Nat Biomed Eng. 2026. doi:10.1038/s41551-026-01802-8" },
+      { id: 30, cat: "clinica", text: "Epicrispr Biotechnologies. A First-in-human Study of EPI-321 in Facioscapulohumeral Muscular Dystrophy (NCT06907875); dati ad interim a 6 mesi (giugno 2026 / World Muscle Society)." },
+      { id: 31, cat: "riprogrammazione", text: "Takahashi K, Yamanaka S. Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures by defined factors. Cell. 2006;126(4):663–676. doi:10.1016/j.cell.2006.07.024; Human iPSCs: Cell. 2007;131(5):861–872." },
+      { id: 32, cat: "riprogrammazione", text: "Abad M, Mosteiro L, Pantoja C, et al. Reprogramming in vivo produces teratomas and iPS cells with totipotency features. Nature. 2013;502(7471):340–345. doi:10.1038/nature12586" },
+      { id: 33, cat: "riprogrammazione", text: "Ocampo A, Reddy P, Martinez-Redondo P, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. Cell. 2016;167(7):1719–1733.e12. doi:10.1016/j.cell.2016.11.052" },
+      { id: 34, cat: "riprogrammazione", text: "Lu Y, Brommer B, Tian X, et al. Reprogramming to recover youthful epigenetic information and restore vision. Nature. 2020;588(7836):124–129. doi:10.1038/s41586-020-2975-4" },
+      { id: 35, cat: "riprogrammazione", text: "Browder KC, Reddy P, Yamamoto M, et al. In vivo partial reprogramming alters age-associated molecular changes during physiological aging in mice. Nat Aging. 2022;2(3):243–253. doi:10.1038/s43587-022-00183-2" },
+      { id: 36, cat: "riprogrammazione", text: "Parras A, Vílchez-Acosta A, Desdín-Micó G, et al. In vivo reprogramming leads to premature death linked to hepatic and intestinal failure. Nat Aging. 2023;3(12):1509–1520. doi:10.1038/s43587-023-00528-5" },
+      { id: 37, cat: "riprogrammazione", text: "Macip CC, Hasan R, Hoznek V, et al. Gene therapy-mediated partial reprogramming extends lifespan and reverses age-related changes in aged mice. Cell Reprogram. 2024;26(1):24–32. doi:10.1089/cell.2023.0072" },
+      { id: 38, cat: "riprogrammazione", text: "Lu JY, Tu WB, Li R, et al. Prevalent mesenchymal drift in aging and disease is reversed by partial reprogramming. Cell. 2025;188(21):5895–5911.e17. doi:10.1016/j.cell.2025.07.031 (e framework esteso: Cell. 2026;189:3184–3213)." },
+      { id: 39, cat: "riprogrammazione", text: "Horvath S. DNA methylation age of human tissues and cell types. Genome Biol. 2013;14(10):R115. doi:10.1186/gb-2013-14-10-r115" },
+      { id: 40, cat: "riprogrammazione", text: "Lu AT, et al. DNA methylation GrimAge strongly predicts lifespan and healthspan. Aging (Albany NY). 2019;11(2):303–327. doi:10.18632/aging.101684" },
+      { id: 41, cat: "riprogrammazione", text: "Belsky DW, Caspi A, Corcoran DL, et al. DunedinPACE, a DNA methylation biomarker of the pace of aging. eLife. 2022;11:e73420. doi:10.7554/eLife.73420" },
+      { id: 42, cat: "riprogrammazione", text: "Meyer DH, Schumacher B. Aging clocks based on accumulating stochastic variation. Nat Aging. 2024;4:871–885. doi:10.1038/s43587-024-00619-x" },
+      { id: 43, cat: "riprogrammazione", text: "Ying K, Liu H, Tarkhov AE, et al. Causality-enriched epigenetic age uncouples damage and adaptation. Nat Aging. 2024;4(2):231–246. doi:10.1038/s43587-023-00557-0" },
+      { id: 44, cat: "riprogrammazione", text: "Yang JH, Hayano M, Griffin PT, et al. Loss of epigenetic information as a cause of mammalian aging (ICE mice). Cell. 2023;186(2):305–326.e27. doi:10.1016/j.cell.2022.12.027" },
+      { id: 45, cat: "riprogrammazione", text: "Teefy BB, Benayoun BA. Putting aging on ICE. Cell Metab. 2023;35(3):383–385. doi:10.1016/j.cmet.2023.02.012" },
+      { id: 46, cat: "riprogrammazione", text: "Brenner C. A science-based review of the world's best-selling book on aging. Arch Gerontol Geriatr. 2023;104:104825. doi:10.1016/j.archger.2022.104825" },
+      { id: 47, cat: "riprogrammazione", text: "Mitchell W, de Magalhães CG, Tyshkovskiy A, et al. In vivo chemical reprogramming is associated with a toxic accumulation of lipid droplets hindering rejuvenation. Aging Cell. 2026;25(2):e70390. doi:10.1111/acel.70390" },
+      { id: 48, cat: "clinica", text: "Life Biosciences. Evaluating ER-100 for Safety in People With Glaucoma or Non-Arteritic Anterior Ischemic Optic Neuropathy (NCT07290244); dati clinici preliminari di Fase 1 presentati a Eyecelerator @ AAO 2026 (8 ottobre 2026)." },
+      { id: 49, cat: "regolatorio", text: "Tabebordbar M, Lagerborg KA, Stanton A, et al. Directed evolution of a family of AAV capsid variants enabling potent muscle-directed gene delivery across species (MyoAAV). Cell. 2021;184(19):4919–4938.e22. doi:10.1016/j.cell.2021.08.028" },
+      { id: 50, cat: "regolatorio", text: "Huang Q, Chan KY, Wu J, et al. An AAV capsid reprogrammed to bind human transferrin receptor mediates brain-wide gene delivery (BI-hTFR1). Science. 2024;384(6701):1220–1227. doi:10.1126/science.adm8386" },
+      { id: 51, cat: "regolatorio", text: "U.S. Food and Drug Administration (FDA), CBER. Human Gene Therapy Products Incorporating Human Genome Editing: Guidance for Industry (Docket FDA-2021-D-0398, gennaio 2024) e Safety Assessment of Genome Editing in Human Gene Therapy Products Using Next-Generation Sequencing: Draft Guidance (aprile 2026)." },
+      { id: 52, cat: "regolatorio", text: "UK Medicines and Healthcare products Regulatory Agency (MHRA). Consultation on the Regulation of Gene Therapy Medicinal Products (maggio 2026) e risposta tecnica della Royal College of Pharmacy (agosto 2026)." }
+    ];
+
+    function wrapChartLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let currentLine = '';
+      words.forEach(word => {
+        if ((currentLine + ' ' + word).trim().length <= maxLen) {
+          currentLine = (currentLine + ' ' + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    function renderParadigm(idx) {
+      const item = paradigmData[idx];
+      const display = document.getElementById('paradigmDisplay');
+      display.innerHTML = `
+        <div class="rounded-xl border border-borderwarm bg-subtle/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-semibold uppercase text-muted">Metafora Informatica · Von Neumann</span>
+            <span class="font-mono text-xs text-muted">[ 0 / 1 ]</span>
+          </div>
+          <h4 class="font-serif text-base font-bold text-ink">${item.title}</h4>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.vonNeumann}</p>
+        </div>
+        <div class="rounded-xl border border-tealsci/40 bg-tealsci/5 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-semibold uppercase text-tealsci">Realtà Biofisica · Cromatina Eucariotica</span>
+            <span class="font-mono text-xs text-tealsci">[ ΔG / ATP / 5mC ]</span>
+          </div>
+          <h4 class="font-serif text-base font-bold text-ink">${item.title}</h4>
+          <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">${item.chromatin}</p>
+        </div>
+      `;
+      document.querySelectorAll('.axis-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition'
+          : 'axis-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    function renderLayer(idx) {
+      const l = chromatinLayers[idx];
+      const card = document.getElementById('layerDetailCard');
+      card.innerHTML = `
+        <div class="space-y-1">
+          <div class="font-mono text-xs font-semibold text-tealsci">${l.tag}</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">${l.title}</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-subtle/70 rounded-xl p-3.5 space-y-1">
+            <div class="font-mono text-[11px] font-semibold uppercase text-tealsci">Writers &amp; Impalcatura</div>
+            <p class="text-xs text-ink/90 leading-relaxed">${l.writers}</p>
+          </div>
+          <div class="bg-subtle/70 rounded-xl p-3.5 space-y-1">
+            <div class="font-mono text-[11px] font-semibold uppercase text-terracotta">Erasers &amp; Rimodellamento</div>
+            <p class="text-xs text-ink/90 leading-relaxed">${l.erasers}</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-[11px] font-semibold uppercase text-muted">Meccanismo Biofisico</div>
+          <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">${l.mechanism}</p>
+        </div>
+        <div class="border-t border-borderwarm pt-3 space-y-1">
+          <div class="font-mono text-[11px] font-semibold uppercase text-tealsci">Leva di Ingegneria Terapeutica</div>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${l.leverage}</p>
+        </div>
+      `;
+      document.querySelectorAll('.layer-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'layer-btn w-full text-left p-4 rounded-xl border-2 border-tealsci bg-surface shadow-sm transition';
+          btn.querySelector('span').className = 'font-mono text-xs font-semibold text-tealsci';
+        } else {
+          btn.className = 'layer-btn w-full text-left p-4 rounded-xl border border-borderwarm bg-surface hover:border-tealsci/50 transition';
+          btn.querySelector('span').className = 'font-mono text-xs font-semibold text-muted';
+        }
+      });
+    }
+
+    let kineticsChartInstance = null;
+    function initKineticsChart() {
+      const ctx = document.getElementById('kineticsChart').getContext('2d');
+      const labels = ['Giorno 0', 'Giorno 5 (Fine Impulso)', 'Giorno 15', 'Giorno 30', 'Giorno 60 (Epatectomia)', 'Giorno 90 (Rigenerato)', 'Giorno 180', 'Giorno 330'];
+      kineticsChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels.map(l => wrapChartLabel(l, 15)),
+          datasets: [
+            {
+              label: 'Tripletta Hit-and-Run (KRAB + DNMT3A/3L)',
+              data: [0, 94, 92, 90, 89, 88, 87, 86],
+              borderColor: '#0F766E',
+              backgroundColor: 'rgba(15, 118, 110, 0.12)',
+              borderWidth: 3,
+              tension: 0.25,
+              fill: true,
+              pointRadius: 4
+            },
+            {
+              label: 'Solo DNMT3B (Reclutamento singolo)',
+              data: [0, 58, 54, 51, 49, 47, 45, 44],
+              borderColor: '#D97706',
+              backgroundColor: 'transparent',
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 3
+            },
+            {
+              label: 'Solo dCas9-KRAB (CRISPRi transitorio)',
+              data: [0, 91, 34, 8, 2, 1, 1, 1],
+              borderColor: '#64748B',
+              backgroundColor: 'transparent',
+              borderWidth: 2,
+              tension: 0.3,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Inter', size: 11 }, usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                title: (items) => labels[items[0].dataIndex],
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}% cellule silenziate`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 100,
+              title: { display: true, text: 'Frazione Cellule Silenziate (%)', font: { size: 11 } },
+              grid: { color: '#E7E5E4' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    let pcsk9ChartInstance = null;
+    function renderPcsk9Chart(metricKey) {
+      const ds = pcsk9Datasets[metricKey];
+      const rawLabels = [
+        'ZFP-ETR (Topo, Nat 2024)',
+        'EvoETR-8 (Topo, Nat 2024)',
+        'PCSK9-EE (NHP, Nat Med 2025)',
+        'EpiReg-T (NHP, Nat Biotech 2025)',
+        'TEMPO (NHP/Topo, Tune)'
+      ];
+      const ctx = document.getElementById('pcsk9Chart').getContext('2d');
+      if (pcsk9ChartInstance) pcsk9ChartInstance.destroy();
+      pcsk9ChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rawLabels.map(l => wrapChartLabel(l, 16)),
+          datasets: [{
+            label: ds.label,
+            data: ds.values,
+            backgroundColor: ['#5EEAD4', '#14B8A6', '#0F766E', '#115E59', '#0D9488'],
+            borderRadius: 8,
+            maxBarThickness: 54
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => rawLabels[items[0].dataIndex],
+                label: (ctx) => `${ds.label}: ${ctx.parsed.y}${ds.unit}`,
+                afterLabel: (ctx) => wrapChartLabel(ds.notes[ctx.dataIndex], 48)
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: ds.max,
+              title: { display: true, text: ds.label, font: { size: 11 } },
+              grid: { color: '#E7E5E4' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+      document.querySelectorAll('.pcsk9-btn').forEach(btn => {
+        btn.className = btn.dataset.metric === metricKey
+          ? 'pcsk9-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-tealsci text-white transition'
+          : 'pcsk9-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    function renderPipelineTable(filter = 'all', selectedIdx = 0) {
+      const tbody = document.getElementById('pipelineTableBody');
+      const filtered = pipelineData.filter(item => filter === 'all' || item.category === filter);
+      tbody.innerHTML = filtered.map((item, idx) => `
+        <tr data-pidx="${idx}" class="pipe-row cursor-pointer hover:bg-subtle/70 transition ${idx === selectedIdx ? 'bg-subtle/80' : ''}">
+          <td class="py-3 pr-3 font-semibold text-ink">${item.company}</td>
+          <td class="py-3 px-3 font-mono text-xs text-tealsci">${item.candidate}</td>
+          <td class="py-3 px-3 text-ink/90">${item.target}</td>
+          <td class="py-3 px-3 text-muted text-xs">${item.platform}</td>
+          <td class="py-3 pl-3"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium ${item.badgeClass}">${item.statusLabel}</span></td>
+        </tr>
+      `).join('');
+
+      const activeItem = filtered[selectedIdx] || filtered[0];
+      if (activeItem) {
+        document.getElementById('pipelineDetailBox').innerHTML = activeItem.detail;
+      }
+
+      document.querySelectorAll('.pipe-row').forEach(row => {
+        row.addEventListener('click', () => {
+          renderPipelineTable(filter, Number(row.dataset.pidx));
+        });
+      });
+
+      document.querySelectorAll('.pipe-filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === filter
+          ? 'pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition'
+          : 'pipe-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    let hbvChartInstance = null;
+    function renderHbvChart(mode) {
+      const ctx = document.getElementById('hbvChart').getContext('2d');
+      if (hbvChartInstance) hbvChartInstance.destroy();
+      const captionEl = document.getElementById('hbvCaption');
+
+      if (mode === 'biomarkers') {
+        const labels = ['HBcrAg (Positivi al basale)', 'HBeAg (Coorte HBeAg+)', 'pgRNA (Coorte HBeAg-)', 'Durabilità >17 Mesi (SAD1)'];
+        hbvChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels.map(l => wrapChartLabel(l, 16)),
+            datasets: [{
+              label: 'Pazienti con Clearance / Risposta (%) — Dose Levels 3 & 4 (0,65–0,85 mg/kg)',
+              data: [100, 60, 57.1, 100],
+              backgroundColor: ['#0F766E', '#14B8A6', '#2DD4BF', '#115E59'],
+              borderRadius: 8,
+              maxBarThickness: 58
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => labels[items[0].dataIndex],
+                  label: (ctx) => `${ctx.parsed.y}% dei pazienti valutabili`
+                }
+              }
+            },
+            scales: {
+              y: { min: 0, max: 105, title: { display: true, text: 'Percentuale Pazienti (%)', font: { size: 11 } }, grid: { color: '#E7E5E4' } },
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+        captionEl.innerHTML = `<strong>Interpretazione virologica:</strong> Ai livelli di dose 3 e 4 (0,65 e 0,85 mg/kg), <span class="font-mono">TUNE-401</span> ha azzerato i biomarcatori direttamente trascritti dal minicromosoma episomale <span class="font-mono">cccDNA</span> (100% HBcrAg, 60% HBeAg con sieroconversione anti-HBe, 57,1% pgRNA), mantenendo il silenziamento oltre <strong>17 mesi</strong> dopo una singola dose iniziale.`;
+      } else {
+        const labels = ['Basale Pre-Trattamento', 'Dopo 1ª Dose (0,65 mg/kg)', 'Dopo 2ª Dose (Coorte MD3)'];
+        hbvChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels.map(l => wrapChartLabel(l, 16)),
+            datasets: [{
+              label: 'Livello Relativo Antigene HBsAg (% del Basale)',
+              data: [100, 91.9, 7.0],
+              backgroundColor: ['#64748B', '#D97706', '#0F766E'],
+              borderRadius: 8,
+              maxBarThickness: 64
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => labels[items[0].dataIndex],
+                  label: (ctx) => `HBsAg residuo: ${ctx.parsed.y}% del basale`
+                }
+              }
+            },
+            scales: {
+              y: { min: 0, max: 110, title: { display: true, text: 'HBsAg Residuo (% Basale)', font: { size: 11 } }, grid: { color: '#E7E5E4' } },
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+        captionEl.innerHTML = `<strong>Perché la somministrazione multipla è decisiva:</strong> Nei pazienti HBeAg-negativi gran parte dell'antigene di superficie <span class="font-mono">HBsAg</span> deriva dal DNA virale integrato (<span class="font-mono">intDNA</span>) nei cromosomi dell'ospite. La prima dose silenzia preferenzialmente il <span class="font-mono">cccDNA</span> episomale (HBsAg al 91,9%), mentre la seconda dose in coorte MD3 estende la metilazione ai loci <span class="font-mono">intDNA</span>, facendo crollare HBsAg al <strong>7,0% del basale</strong> (-93%).`;
+      }
+
+      document.querySelectorAll('.hbv-btn').forEach(btn => {
+        btn.className = btn.dataset.hbv === mode
+          ? 'hbv-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-tealsci text-white transition'
+          : 'hbv-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    let capitalChartInstance = null;
+    function initCapitalChart() {
+      const ctx = document.getElementById('capitalChart').getContext('2d');
+      const labels = [
+        'Altos Labs (0 Trial Umani)',
+        'NewLimit (Clinica 2027)',
+        'Retro Bio (Riprogr. Preclinica)',
+        'Life Biosciences (ER-100 Fase 1)'
+      ];
+      capitalChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels.map(l => wrapChartLabel(l, 16)),
+          datasets: [{
+            label: 'Capitale Raccolto / Impegnato (Milioni USD)',
+            data: [3000, 590, 180, 158],
+            backgroundColor: ['#94A3B8', '#D97706', '#B45309', '#0F766E'],
+            borderRadius: 8,
+            maxBarThickness: 42
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => labels[items[0].dataIndex],
+                label: (ctx) => `Capitale: ~$${ctx.parsed.x}M`
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'logarithmic',
+              min: 50,
+              max: 4000,
+              title: { display: true, text: 'Capitale Raccolto (Milioni USD, Scala Log)', font: { size: 11 } },
+              grid: { color: '#E7E5E4' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderReprogCompany(idx) {
+      const c = reprogCompanies[idx];
+      document.getElementById('reprogCompanyCard').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-semibold text-terracotta">PROFILO AZIENDALE</span>
+          <span class="font-mono text-xs bg-surface border border-borderwarm px-2 py-0.5 rounded">~$${c.funding}M</span>
+        </div>
+        <h4 class="font-serif text-xl font-bold text-ink">${c.name}</h4>
+        <div class="text-xs font-mono text-tealsci font-semibold">${c.stage}</div>
+        <div class="text-xs text-muted"><strong>Modalità:</strong> ${c.tech}</div>
+        <p class="text-xs text-ink/90 leading-relaxed pt-1 border-t border-borderwarm">${c.summary}</p>
+      `;
+      document.querySelectorAll('.comp-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition'
+          : 'comp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    function renderCritique(idx) {
+      const c = critiqueDetails[idx];
+      document.getElementById('critiqueContent').innerHTML = `
+        <h4 class="font-serif text-lg font-bold text-ink">${c.title}</h4>
+        ${c.body}
+      `;
+      document.querySelectorAll('.crit-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white transition'
+          : 'crit-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-subtle text-muted hover:text-ink transition';
+      });
+    }
+
+    function renderReferences() {
+      const query = document.getElementById('refSearch').value.toLowerCase().trim();
+      const cat = document.getElementById('refCategory').value;
+      const filtered = referencesData.filter(r => {
+        const matchCat = cat === 'all' || r.cat === cat;
+        const matchQuery = !query || r.text.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+      document.getElementById('refCount').textContent = `Visualizzate ${filtered.length} di ${referencesData.length} referenze`;
+      document.getElementById('referencesList').innerHTML = filtered.map(r => `
+        <li class="pt-2 first:pt-0 flex items-start gap-2.5">
+          <span class="font-mono text-[11px] text-muted shrink-0 w-6 text-right">${r.id}.</span>
+          <span>${r.text}</span>
+        </li>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderParadigm(0);
+      document.querySelectorAll('.axis-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderParadigm(Number(btn.dataset.axis)));
+      });
+
+      renderLayer(0);
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderLayer(Number(btn.dataset.layer)));
+      });
+
+      initKineticsChart();
+      document.getElementById('toggleAllKinetics').addEventListener('click', () => {
+        kineticsChartInstance.data.datasets.forEach(ds => ds.hidden = false);
+        kineticsChartInstance.update();
+      });
+      document.getElementById('highlightHitRun').addEventListener('click', () => {
+        kineticsChartInstance.data.datasets[0].hidden = false;
+        kineticsChartInstance.data.datasets[1].hidden = true;
+        kineticsChartInstance.data.datasets[2].hidden = false;
+        kineticsChartInstance.update();
+      });
+
+      renderPcsk9Chart('pcsk9');
+      document.querySelectorAll('.pcsk9-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderPcsk9Chart(btn.dataset.metric));
+      });
+
+      renderPipelineTable('all', 0);
+      document.querySelectorAll('.pipe-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderPipelineTable(btn.dataset.filter, 0));
+      });
+
+      renderHbvChart('biomarkers');
+      document.querySelectorAll('.hbv-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderHbvChart(btn.dataset.hbv));
+      });
+
+      initCapitalChart();
+      renderReprogCompany(0);
+      document.querySelectorAll('.comp-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderReprogCompany(Number(btn.dataset.comp)));
+      });
+
+      renderCritique(0);
+      document.querySelectorAll('.crit-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderCritique(Number(btn.dataset.crit)));
+      });
+
+      renderReferences();
+      document.getElementById('refSearch').addEventListener('input', renderReferences);
+      document.getElementById('refCategory').addEventListener('change', renderReferences);
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+        document.getElementById('readingProgress').style.width = pct + '%';
+      });
+    });
+  </script>
+</body>
+
+</html>
